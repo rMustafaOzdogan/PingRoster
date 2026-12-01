@@ -2,16 +2,22 @@
 
 [English](#english) · [Türkçe](#türkçe)
 
-> **AI Attribution / Yapay Zeka Notu:** This project—including its source code, UI design, build scripts, and documentation—was built with Artificial Intelligence (AI).  
+> **AI Attribution / Yapay Zeka Notu:** This project—including its source code, UI design, build scripts, and documentation—was built with Artificial Intelligence (AI).
 > Bu proje; kaynak kodları, arayüz tasarımı, derleme betikleri ve dokümantasyonu dahil olmak üzere **yapay zeka (AI)** ile geliştirilmiştir.
 
 ![PingRoster Preview](docs/preview.png)
+
+> **Download Link / İndirme Linki:** **[Download PingRoster.exe (v1.0.0)](https://github.com/rMustafaOzdogan/PingRoster/releases/download/v1.0.0/PingRoster.exe)**
 
 ---
 
 ## English
 
 **PingRoster** is a lightweight, single-file **portable Windows IP & IP range ping utility** with a clean light-mode WPF interface. Built strictly against the built-in Windows .NET Framework 4.x (`csc.exe` + WPF), it compiles into a single ~170 KB `.exe` with **zero external dependencies** and **no installation required**.
+
+### Download
+
+- **Download Link (Portable Windows Executable):** **[Download PingRoster.exe (v1.0.0)](https://github.com/rMustafaOzdogan/PingRoster/releases/download/v1.0.0/PingRoster.exe)** — Direct download (~170 KB, no installation required). Also available on the [GitHub Releases](https://github.com/rMustafaOzdogan/PingRoster/releases/tag/v1.0.0) page.
 
 ### Features
 
@@ -60,6 +66,10 @@ This compiles all sources in `src/` (embedding `MainWindow.xaml`, `app.ico`, and
 ## Türkçe
 
 **PingRoster**, sade ve aydınlık temalı modern WPF arayüzüne sahip, tek dosyadan oluşan **taşınabilir (portable) bir Windows IP ve IP aralığı ping aracıdır**. Yalnızca Windows ile birlikte yerleşik gelen `.NET Framework 4.x` (`csc.exe` + WPF) kullanılarak derlenir; **harici bağımlılık içermez** ve **kurulum gerektirmez** (~170 KB tek `.exe`).
+
+### İndirme
+
+- **İndirme Linki (Taşınabilir Windows .exe):** **[PingRoster.exe İndir (v1.0.0)](https://github.com/rMustafaOzdogan/PingRoster/releases/download/v1.0.0/PingRoster.exe)** — Doğrudan indirme bağlantısı (~170 KB, kurulum gerektirmez). Ayrıca [GitHub Releases](https://github.com/rMustafaOzdogan/PingRoster/releases/tag/v1.0.0) sayfasından da ulaşabilirsiniz.
 
 ### Özellikler
 
@@ -130,5 +140,5 @@ PingRoster/
 
 ## License / Lisans
 
-This project is licensed under the [MIT License](LICENSE).  
+This project is licensed under the [MIT License](LICENSE).
 Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
