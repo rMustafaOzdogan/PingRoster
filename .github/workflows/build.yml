@@ -1,0 +1,48 @@
+name: Build PingRoster
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build single portable executable
+        shell: powershell
+        run: |
+          .\build.ps1
+          if (-not (Test-Path .\PingRoster.exe)) {
+            throw "PingRoster.exe was not generated."
+          }
+
+      - name: Smoke test parser and ping engine
+        shell: powershell
+        run: |
+          $asm = [System.Reflection.Assembly]::LoadFrom((Resolve-Path .\PingRoster.exe).Path)
+          $parser = $asm.GetType("PingRoster.IpParser")
+          $res = $parser.GetMethod("Parse").Invoke($null, @("192.168.1.1-254"))
+          if ($res.Addresses.Count -ne 254 -or $res.Errors.Count -ne 0) {
+            throw "Parser smoke test failed."
+          }
+          $scanner = [Activator]::CreateInstance($asm.GetType("PingRoster.NetworkScanner"))
+          $ip = [System.Net.IPAddress]::Parse("127.0.0.1")
+          $outcome = $scanner.PingSingleAsync($ip, 1000, 1, [System.Threading.CancellationToken]::None).GetAwaiter().GetResult()
+          if (-not $outcome.Success) {
+            throw "Loopback ping smoke test failed."
+          }
+          Write-Host "Smoke test passed: 254 IPs parsed, 127.0.0.1 RTT=$($outcome.RoundtripTime)ms"
+
+      - name: Upload PingRoster.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PingRoster-portable-win
+          path: PingRoster.exe
+          if-no-files-found: error
