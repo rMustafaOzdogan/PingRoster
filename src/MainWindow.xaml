@@ -1,0 +1,1129 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PingRoster"
+        Width="1060"
+        Height="740"
+        MinWidth="840"
+        MinHeight="580"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6FA"
+        Foreground="#0F172A"
+        FontFamily="Segoe UI Variable Text, Segoe UI, Tahoma"
+        FontSize="13"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+
+    <Window.Resources>
+        <!-- Color Palette -->
+        <SolidColorBrush x:Key="BgCanvas" Color="#F4F6FA"/>
+        <SolidColorBrush x:Key="BgCard" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="BgSubtle" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="BorderSoft" Color="#E2E8F0"/>
+        <SolidColorBrush x:Key="BorderStrong" Color="#CBD5E1"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#475569"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#64748B"/>
+        <SolidColorBrush x:Key="TextPlaceholder" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="AccentBlue" Color="#2563EB"/>
+        <SolidColorBrush x:Key="AccentBlueHover" Color="#1D4ED8"/>
+        <SolidColorBrush x:Key="AccentBluePressed" Color="#1E40AF"/>
+        <SolidColorBrush x:Key="AccentBlueSoft" Color="#EFF6FF"/>
+        <SolidColorBrush x:Key="AccentBlueBorder" Color="#BFDBFE"/>
+        <SolidColorBrush x:Key="SuccessBg" Color="#DCFCE7"/>
+        <SolidColorBrush x:Key="SuccessText" Color="#15803D"/>
+        <SolidColorBrush x:Key="SuccessDot" Color="#16A34A"/>
+        <SolidColorBrush x:Key="DangerRed" Color="#DC2626"/>
+        <SolidColorBrush x:Key="DangerRedHover" Color="#B91C1C"/>
+        <SolidColorBrush x:Key="DangerBg" Color="#FEE2E2"/>
+
+        <DropShadowEffect x:Key="CardShadow" BlurRadius="16" ShadowDepth="2" Direction="270" Color="#0F172A" Opacity="0.06"/>
+        <DropShadowEffect x:Key="PopupShadow" BlurRadius="14" ShadowDepth="4" Direction="270" Color="#0F172A" Opacity="0.12"/>
+
+        <!-- Primary Button Style -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentBlue}"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="18,9"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentBlueHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentBluePressed}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Stop / Danger Button Style -->
+        <Style x:Key="DangerButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource DangerRed}"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="18,9"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource DangerRedHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#991B1B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Secondary Outline Button Style -->
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderStrong}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Padding" Value="13,7"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F8FAFC"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#94A3B8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F1F5F9"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern TextBox Style
+             - PART_ContentHost keeps Margin="0" because WPF's internal TextBoxView
+               already applies Control.Padding (adding Margin would double the indent).
+             - SnapsToDevicePixels + 2px bottom border keep edges sharp across DPI scales. -->
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="1,1,1,2"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="CaretBrush" Value="{StaticResource AccentBlue}"/>
+            <Setter Property="SelectionBrush" Value="#BFDBFE"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="UseLayoutRounding" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                SnapsToDevicePixels="True"
+                                UseLayoutRounding="True">
+                            <Grid>
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              Margin="0"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              SnapsToDevicePixels="True"/>
+                                <TextBlock x:Name="PlaceholderText"
+                                           Text="{TemplateBinding Tag}"
+                                           Foreground="{StaticResource TextPlaceholder}"
+                                           FontFamily="Segoe UI Variable Text, Segoe UI, Tahoma"
+                                           FontSize="12.5"
+                                           Margin="{TemplateBinding Padding}"
+                                           Padding="2,0,0,0"
+                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                           TextTrimming="CharacterEllipsis"
+                                           IsHitTestVisible="False"
+                                           Visibility="Collapsed"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter TargetName="PlaceholderText" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#64748B"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentBlue}"/>
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="1.5,1.5,1.5,2.2"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#F8FAFC"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#CBD5E1"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern CheckBox Style -->
+        <Style x:Key="ModernCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <Border x:Name="Box"
+                                    Width="17" Height="17"
+                                    CornerRadius="4"
+                                    Background="#FFFFFF"
+                                    BorderBrush="#CBD5E1"
+                                    BorderThickness="1.3"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,7,0">
+                                <Path x:Name="CheckMark"
+                                      Data="M 3.5,8.5 L 6.8,11.8 L 13,4.8"
+                                      Stroke="#FFFFFF"
+                                      StrokeThickness="2"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      Visibility="Collapsed"/>
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="{StaticResource AccentBlue}"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentBlue}"/>
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentBlue}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern ComboBox Style -->
+        <Style x:Key="ModernComboBoxItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="5" Margin="3,1" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F1F5F9"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentBlueSoft}"/>
+                                <Setter Property="Foreground" Value="{StaticResource AccentBlue}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderStrong}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Padding" Value="10,5,26,5"/>
+            <Setter Property="Height" Value="31"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource ModernComboBoxItemStyle}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="ToggleButton"
+                                          Focusable="False"
+                                          IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          ClickMode="Press">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Bd"
+                                                Background="#FFFFFF"
+                                                BorderBrush="{StaticResource BorderStrong}"
+                                                BorderThickness="1"
+                                                CornerRadius="7">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="26"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="1"
+                                                      Data="M 0,0 L 4,4 L 8,0"
+                                                      Stroke="#64748B"
+                                                      StrokeThickness="1.6"
+                                                      StrokeStartLineCap="Round"
+                                                      StrokeEndLineCap="Round"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="#94A3B8"/>
+                                                <Setter TargetName="Bd" Property="Background" Value="#F8FAFC"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter x:Name="ContentSite"
+                                              IsHitTestVisible="False"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              Margin="10,0,26,0"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"/>
+                            <Popup x:Name="Popup"
+                                   Placement="Bottom"
+                                   VerticalOffset="4"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Slide">
+                                <Border Margin="4,0,4,6"
+                                        MinWidth="{TemplateBinding ActualWidth}"
+                                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        Background="#FFFFFF"
+                                        BorderBrush="{StaticResource BorderSoft}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="0,3"
+                                        Effect="{StaticResource PopupShadow}">
+                                    <ScrollViewer SnapsToDevicePixels="True">
+                                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern Light ProgressBar -->
+        <Style x:Key="ModernProgressBarStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="6"/>
+            <Setter Property="Background" Value="#E2E8F0"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentBlue}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid>
+                            <Border x:Name="PART_Track"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="3"/>
+                            <Border x:Name="PART_Indicator"
+                                    HorizontalAlignment="Left"
+                                    Background="{TemplateBinding Foreground}"
+                                    CornerRadius="3"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern ContextMenu & MenuItem -->
+        <Style TargetType="ContextMenu">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="HasDropShadow" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContextMenu">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}"
+                                Effect="{StaticResource PopupShadow}">
+                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="MenuItem">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="MenuItem">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#EFF6FF"/>
+                                <Setter Property="Foreground" Value="{StaticResource AccentBlue}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- DataGrid Styling
+             Includes PART_LeftHeaderGripper and PART_RightHeaderGripper Thumbs so users
+             can drag column borders to resize or double-click to auto-fit widths. -->
+        <Style x:Key="ColumnHeaderGripperStyle" TargetType="Thumb">
+            <Setter Property="Width" Value="8"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="SizeWE"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <Rectangle x:Name="GripperLine"
+                                       Width="1"
+                                       HorizontalAlignment="Right"
+                                       Margin="0,9,0,9"
+                                       Fill="#E2E8F0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="GripperLine" Property="Fill" Value="#94A3B8"/>
+                                <Setter TargetName="GripperLine" Property="Margin" Value="0,6,0,6"/>
+                            </Trigger>
+                            <Trigger Property="IsDragging" Value="True">
+                                <Setter TargetName="GripperLine" Property="Fill" Value="#2563EB"/>
+                                <Setter TargetName="GripperLine" Property="Margin" Value="0,4,0,4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernColumnHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridColumnHeader">
+                        <Grid>
+                            <Border x:Name="HeaderBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    Padding="{TemplateBinding Padding}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ContentPresenter VerticalAlignment="Center"
+                                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                                    <Path x:Name="SortArrow"
+                                          Grid.Column="1"
+                                          Margin="6,0,0,0"
+                                          VerticalAlignment="Center"
+                                          Visibility="Collapsed"
+                                          Fill="#2563EB"
+                                          Data="M 0,4 L 4,0 L 8,4 Z"/>
+                                </Grid>
+                            </Border>
+                            <Thumb x:Name="PART_LeftHeaderGripper"
+                                   HorizontalAlignment="Left"
+                                   Width="6"
+                                   Background="Transparent"
+                                   Cursor="SizeWE">
+                                <Thumb.Template>
+                                    <ControlTemplate TargetType="Thumb">
+                                        <Border Background="Transparent"/>
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+                            <Thumb x:Name="PART_RightHeaderGripper"
+                                   HorizontalAlignment="Right"
+                                   Style="{StaticResource ColumnHeaderGripperStyle}"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="HeaderBorder" Property="Background" Value="#F1F5F9"/>
+                            </Trigger>
+                            <Trigger Property="SortDirection" Value="Ascending">
+                                <Setter TargetName="SortArrow" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="SortArrow" Property="Data" Value="M 0,4 L 4,0 L 8,4 Z"/>
+                            </Trigger>
+                            <Trigger Property="SortDirection" Value="Descending">
+                                <Setter TargetName="SortArrow" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="SortArrow" Property="Data" Value="M 0,0 L 4,4 L 8,0 Z"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Omit DataGridRowHeader from the row template so WPF Aero2 never leaks
+             a partial row-header stub beside the first column during live updates. -->
+        <Style x:Key="ModernRowStyle" TargetType="DataGridRow">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="ValidationErrorTemplate" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridRow">
+                        <Border x:Name="DGR_Border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                SnapsToDevicePixels="True">
+                            <SelectiveScrollingGrid>
+                                <DataGridCellsPresenter ItemsPanel="{TemplateBinding ItemsPanel}"
+                                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                            </SelectiveScrollingGrid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="#FAFBFD"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F1F5F9"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#EFF6FF"/>
+                    <Setter Property="Foreground" Value="#0F172A"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ModernCellStyle" TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Foreground" Value="#0F172A"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="22,16,22,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="40" Height="40" CornerRadius="10" Margin="0,0,12,0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#3B82F6" Offset="0"/>
+                            <GradientStop Color="#1D4ED8" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid>
+                        <Ellipse Width="24" Height="24" Stroke="#80FFFFFF" StrokeThickness="1.7"/>
+                        <Ellipse Width="14" Height="14" Stroke="#D0FFFFFF" StrokeThickness="1.7"/>
+                        <Ellipse Width="5.5" Height="5.5" Fill="#FFFFFF"/>
+                        <Ellipse Width="5.5" Height="5.5" Fill="#4ADE80" Margin="14,0,0,14"/>
+                    </Grid>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="PingRoster" FontSize="20" FontWeight="SemiBold" Foreground="#0F172A"/>
+                        <Border Background="{StaticResource AccentBlueSoft}"
+                                BorderBrush="{StaticResource AccentBlueBorder}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="8,2"
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="Portable" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBlue}"/>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Text="Send fast ICMP pings to IP addresses and ranges, and inspect responding hosts in real time"
+                               FontSize="12.5"
+                               Foreground="{StaticResource TextMuted}"
+                               Margin="0,2,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="BtnDetectLocal" Style="{StaticResource SecondaryButtonStyle}" ToolTip="Automatically detect and fill your active local IPv4 subnet range">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="M 12,2 A 10,10 0 1 0 12,22 A 10,10 0 1 0 12,2 M 2,12 L 22,12 M 12,2 C 15,6 15,18 12,22 M 12,2 C 9,6 9,18 12,22"
+                              Stroke="#2563EB"
+                              StrokeThickness="1.5"
+                              Width="15" Height="15"
+                              Stretch="Uniform"
+                              Margin="0,0,7,0"/>
+                        <TextBlock Text="Fill Local Network"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Input & Controls Card (shadow sits on a sibling Border so DropShadowEffect
+             never rasterizes child text or 1px borders at fractional DPI scales) -->
+        <Grid Grid.Row="1" Margin="0,0,0,14">
+            <Border Background="#FFFFFF" CornerRadius="12" Effect="{StaticResource CardShadow}" IsHitTestVisible="False"/>
+            <Border Background="{StaticResource BgCard}"
+                    BorderBrush="{StaticResource BorderSoft}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="18,15"
+                    SnapsToDevicePixels="True">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Input Label & Live Count Pill -->
+                    <Grid Grid.Row="0" Margin="0,0,0,9">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="IP Address or Range" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimary}"/>
+                            <TextBlock Text="  •  Examples: 192.168.1.1-254, 10.0.0.0/24, 192.168.1.*, 8.8.8.8"
+                                       FontSize="12"
+                                       Foreground="{StaticResource TextMuted}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <Border x:Name="BadgeTargetCount"
+                                Grid.Column="1"
+                                Background="#F1F5F9"
+                                BorderBrush="#E2E8F0"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="10,3"
+                                VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtTargetCount" Text="0 IPs" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569"/>
+                        </Border>
+                    </Grid>
+
+                    <!-- Input TextBox + Action Buttons -->
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="TxtIpInput"
+                                 Grid.Column="0"
+                                 Margin="0,0,10,0"
+                                 Style="{StaticResource ModernTextBoxStyle}"
+                                 FontFamily="Consolas, Segoe UI"
+                                 FontSize="13.5"
+                                 Padding="12,5"
+                                 MinHeight="42"
+                                 MaxHeight="92"
+                                 VerticalContentAlignment="Center"
+                                 Text=""
+                                 Tag="e.g., 192.168.1.1-254, 192.168.1.0/24, or multiple IPs separated by commas/lines..."
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 ToolTip="Press Enter to start scanning (Shift+Enter for a new line)"/>
+
+                        <Button x:Name="BtnStartStop"
+                                Grid.Column="1"
+                                MinWidth="154"
+                                Height="42"
+                                VerticalAlignment="Top"
+                                Margin="0,0,8,0"
+                                Style="{StaticResource PrimaryButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path x:Name="IconStartStop"
+                                      Data="M 0,0 L 10,6 L 0,12 Z"
+                                      Fill="#FFFFFF"
+                                      Width="11" Height="12"
+                                      Stretch="Uniform"
+                                      Margin="0,0,8,0"/>
+                                <TextBlock x:Name="TxtStartStop" Text="Start Scan"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="BtnClear"
+                                Grid.Column="2"
+                                Height="42"
+                                VerticalAlignment="Top"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                ToolTip="Clear results table and statistics">
+                            <TextBlock Text="Clear" Margin="4,0"/>
+                        </Button>
+                    </Grid>
+
+                    <!-- Validation Error Banner (hidden when valid) -->
+                    <Border x:Name="BannerError"
+                            Grid.Row="2"
+                            Visibility="Collapsed"
+                            Background="#FEF2F2"
+                            BorderBrush="#FECACA"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Padding="10,6"
+                            Margin="0,10,0,0">
+                        <TextBlock x:Name="TxtErrorMessage" Foreground="#B91C1C" FontSize="12" TextWrapping="Wrap"/>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Scan Options, KPI Summary & Progress -->
+        <Grid Grid.Row="2" Margin="0,0,0,14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Compact Settings Strip -->
+            <WrapPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="2,0,2,12">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,18,0">
+                    <TextBlock Text="Timeout:" Foreground="{StaticResource TextSecondary}" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                    <ComboBox x:Name="CmbTimeout" Style="{StaticResource ModernComboBoxStyle}" Width="105" SelectedIndex="1">
+                        <ComboBoxItem Content="500 ms" Tag="500"/>
+                        <ComboBoxItem Content="1000 ms" Tag="1000"/>
+                        <ComboBoxItem Content="2000 ms" Tag="2000"/>
+                        <ComboBoxItem Content="3000 ms" Tag="3000"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,18,0">
+                    <TextBlock Text="Concurrency:" Foreground="{StaticResource TextSecondary}" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                    <ComboBox x:Name="CmbConcurrency" Style="{StaticResource ModernComboBoxStyle}" Width="148" SelectedIndex="1">
+                        <ComboBoxItem Content="32 (Balanced)" Tag="32"/>
+                        <ComboBoxItem Content="64 (Recommended)" Tag="64"/>
+                        <ComboBoxItem Content="128 (Fast)" Tag="128"/>
+                        <ComboBoxItem Content="256 (Maximum)" Tag="256"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                    <TextBlock Text="Retries:" Foreground="{StaticResource TextSecondary}" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                    <ComboBox x:Name="CmbRetries" Style="{StaticResource ModernComboBoxStyle}" Width="74" SelectedIndex="0">
+                        <ComboBoxItem Content="1x" Tag="1"/>
+                        <ComboBoxItem Content="2x" Tag="2"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <CheckBox x:Name="ChkResolveHostname"
+                          Content="Resolve Hostname"
+                          IsChecked="True"
+                          Style="{StaticResource ModernCheckBoxStyle}"
+                          Margin="0,0,20,0"/>
+
+                <CheckBox x:Name="ChkShowOffline"
+                          Content="Show Offline Hosts"
+                          IsChecked="False"
+                          Style="{StaticResource ModernCheckBoxStyle}"/>
+            </WrapPanel>
+
+            <!-- 4 KPI Cards -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- KPI 1: Scanned -->
+                <Border Grid.Column="0" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSoft}" BorderThickness="1" CornerRadius="10" Padding="14,11" Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Scanned IPs" FontSize="12" Foreground="{StaticResource TextMuted}"/>
+                            <TextBlock x:Name="TxtStatScanned" Text="0 / 0" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Border Width="32" Height="32" CornerRadius="8" Background="#F1F5F9" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Path Data="M 11,4 A 7,7 0 1 0 18,11 M 15,3 L 21,3 L 21,9 M 21,3 L 13,11" Stroke="#475569" StrokeThickness="1.8" Width="15" Height="15" Stretch="Uniform"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- KPI 2: Online -->
+                <Border Grid.Column="2" Background="{StaticResource BgCard}" BorderBrush="#BBF7D0" BorderThickness="1" CornerRadius="10" Padding="14,11" Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Online" FontSize="12" Foreground="#15803D" FontWeight="Medium"/>
+                            <TextBlock x:Name="TxtStatOnline" Text="0" FontSize="20" FontWeight="Bold" Foreground="#15803D" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Border Width="32" Height="32" CornerRadius="8" Background="{StaticResource SuccessBg}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Path Data="M 4,12 L 9,17 L 20,6" Stroke="#16A34A" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="15" Height="15" Stretch="Uniform"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- KPI 3: No Response -->
+                <Border Grid.Column="4" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSoft}" BorderThickness="1" CornerRadius="10" Padding="14,11" Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="No Response" FontSize="12" Foreground="{StaticResource TextMuted}"/>
+                            <TextBlock x:Name="TxtStatOffline" Text="0" FontSize="20" FontWeight="SemiBold" Foreground="#64748B" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Border Width="32" Height="32" CornerRadius="8" Background="#F8FAFC" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Path Data="M 6,6 L 18,18 M 18,6 L 6,18" Stroke="#94A3B8" StrokeThickness="2" StrokeStartLineCap="Round" Width="13" Height="13" Stretch="Uniform"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- KPI 4: Avg. Latency -->
+                <Border Grid.Column="6" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSoft}" BorderThickness="1" CornerRadius="10" Padding="14,11" Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Avg. Latency" FontSize="12" Foreground="{StaticResource TextMuted}"/>
+                            <TextBlock x:Name="TxtStatAvgLatency" Text="—" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource AccentBlue}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Border Width="32" Height="32" CornerRadius="8" Background="{StaticResource AccentBlueSoft}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Path Data="M 12,6 L 12,12 L 16,14 M 21,12 A 9,9 0 1 1 3,12 A 9,9 0 1 1 21,12" Stroke="#2563EB" StrokeThickness="1.8" StrokeStartLineCap="Round" Width="15" Height="15" Stretch="Uniform"/>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Live Progress Strip -->
+            <Grid x:Name="PanelProgress" Grid.Row="2" Margin="2,11,2,0" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="0,0,0,5">
+                    <TextBlock x:Name="TxtProgressStatus" Text="Ready" FontSize="12" Foreground="{StaticResource TextSecondary}"/>
+                    <TextBlock x:Name="TxtProgressPercent" Text="0%" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource AccentBlue}" HorizontalAlignment="Right"/>
+                </Grid>
+                <ProgressBar x:Name="ScanProgressBar" Grid.Row="1" Minimum="0" Maximum="100" Value="0" Style="{StaticResource ModernProgressBarStyle}"/>
+            </Grid>
+        </Grid>
+
+        <!-- Results Table Card -->
+        <Grid Grid.Row="3">
+            <Border Background="#FFFFFF" CornerRadius="12" Effect="{StaticResource CardShadow}" IsHitTestVisible="False"/>
+            <Border Background="{StaticResource BgCard}"
+                    BorderBrush="{StaticResource BorderSoft}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    SnapsToDevicePixels="True">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Table Toolbar -->
+                    <Border Grid.Row="0" BorderBrush="{StaticResource BorderSoft}" BorderThickness="0,0,0,1" Padding="16,11">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Responding Devices" x:Name="TxtTableTitle" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                                <Border Background="#F1F5F9" CornerRadius="10" Padding="9,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="TxtVisibleCount" Text="0 items" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Grid Width="236" Margin="0,0,8,0">
+                                    <TextBox x:Name="TxtSearch"
+                                             Style="{StaticResource ModernTextBoxStyle}"
+                                             Height="34"
+                                             Padding="31,2,10,2"
+                                             VerticalContentAlignment="Center"
+                                             Text=""
+                                             Tag="Search table (IP, host, MAC)..."
+                                             FontSize="12.5"/>
+                                    <Path Data="M 11,4 A 7,7 0 1 0 11,18 A 7,7 0 1 0 11,4 M 16.5,16.5 L 21,21"
+                                          Stroke="#94A3B8"
+                                          StrokeThickness="1.7"
+                                          Width="13" Height="13"
+                                          Stretch="Uniform"
+                                          HorizontalAlignment="Left"
+                                          VerticalAlignment="Center"
+                                          Margin="11,0,0,0"
+                                          IsHitTestVisible="False"/>
+                                </Grid>
+
+                                <Button x:Name="BtnCopyIps" Style="{StaticResource SecondaryButtonStyle}" Height="34" Margin="0,0,8,0" IsEnabled="False" ToolTip="Copy all visible IP addresses to clipboard">
+                                    <TextBlock Text="Copy IPs"/>
+                                </Button>
+
+                                <Button x:Name="BtnExportCsv" Style="{StaticResource SecondaryButtonStyle}" Height="34" IsEnabled="False" ToolTip="Export table rows as a CSV file">
+                                    <TextBlock Text="Export CSV"/>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                <!-- DataGrid + Empty State -->
+                <Grid Grid.Row="1" ClipToBounds="True">
+                    <DataGrid x:Name="ResultsGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              RowHeaderWidth="0"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#F1F5F9"
+                              BorderThickness="0"
+                              Background="Transparent"
+                              RowHeight="38"
+                              AlternationCount="2"
+                              SelectionMode="Extended"
+                              SelectionUnit="FullRow"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              CanUserResizeRows="False"
+                              CanUserResizeColumns="True"
+                              CanUserReorderColumns="False"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto"
+                              ColumnHeaderStyle="{StaticResource ModernColumnHeaderStyle}"
+                              RowStyle="{StaticResource ModernRowStyle}"
+                              CellStyle="{StaticResource ModernCellStyle}">
+
+                        <DataGrid.ContextMenu>
+                            <ContextMenu x:Name="RowContextMenu">
+                                <MenuItem x:Name="MenuCopyIp" Header="Copy IP Address"/>
+                                <MenuItem x:Name="MenuCopyRow" Header="Copy Row"/>
+                                <MenuItem x:Name="MenuReping" Header="Re-ping Host"/>
+                                <Separator Background="#E2E8F0" Margin="4,2"/>
+                                <MenuItem x:Name="MenuOpenHttp" Header="Open in Browser (HTTP)"/>
+                                <MenuItem x:Name="MenuOpenHttps" Header="Open in Browser (HTTPS)"/>
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#"
+                                                Binding="{Binding Index}"
+                                                Width="50"
+                                                MinWidth="38"
+                                                Foreground="#94A3B8"/>
+
+                            <!-- SortMemberPath="IpNumeric" ensures 192.168.1.2 sorts before 192.168.1.10 -->
+                            <DataGridTextColumn Header="IP Address"
+                                                Binding="{Binding IpAddress}"
+                                                SortMemberPath="IpNumeric"
+                                                Width="148"
+                                                MinWidth="95"
+                                                FontFamily="Consolas, Segoe UI"
+                                                FontWeight="SemiBold"/>
+
+                            <DataGridTemplateColumn Header="Status" Width="124" MinWidth="85" SortMemberPath="IsOnline">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border x:Name="StatusPill"
+                                                Background="{StaticResource SuccessBg}"
+                                                CornerRadius="10"
+                                                Padding="9,3"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse x:Name="StatusDot" Width="6" Height="6" Fill="{StaticResource SuccessDot}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="StatusTxt" Text="{Binding StatusText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource SuccessText}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsOnline}" Value="False">
+                                                <Setter TargetName="StatusPill" Property="Background" Value="#FEE2E2"/>
+                                                <Setter TargetName="StatusDot" Property="Fill" Value="#DC2626"/>
+                                                <Setter TargetName="StatusTxt" Property="Foreground" Value="#B91C1C"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Latency" Width="96" MinWidth="70" SortMemberPath="LatencyMs">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="LatTxt"
+                                                   Text="{Binding LatencyDisplay}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#15803D"
+                                                   VerticalAlignment="Center"/>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding LatencyLevel}" Value="Medium">
+                                                <Setter TargetName="LatTxt" Property="Foreground" Value="#0369A1"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding LatencyLevel}" Value="Slow">
+                                                <Setter TargetName="LatTxt" Property="Foreground" Value="#C2410C"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding LatencyLevel}" Value="Offline">
+                                                <Setter TargetName="LatTxt" Property="Foreground" Value="#94A3B8"/>
+                                                <Setter TargetName="LatTxt" Property="FontWeight" Value="Normal"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTextColumn Header="TTL"
+                                                Binding="{Binding TtlDisplay}"
+                                                Width="64"
+                                                MinWidth="48"
+                                                Foreground="#475569"/>
+
+                            <DataGridTextColumn Header="Hostname"
+                                                Binding="{Binding Hostname}"
+                                                Width="*"
+                                                MinWidth="90"
+                                                Foreground="#334155"/>
+
+                            <DataGridTextColumn Header="MAC Address"
+                                                Binding="{Binding MacAddress}"
+                                                Width="148"
+                                                MinWidth="100"
+                                                FontFamily="Consolas, Segoe UI"
+                                                Foreground="#475569"/>
+
+                            <DataGridTextColumn Header="Response Time"
+                                                Binding="{Binding RespondedAt}"
+                                                Width="106"
+                                                MinWidth="85"
+                                                Foreground="#64748B"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Empty State Overlay -->
+                    <StackPanel x:Name="EmptyStatePanel"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                IsHitTestVisible="False"
+                                Margin="20">
+                        <Border Width="58" Height="58" CornerRadius="29" Background="#EFF6FF" BorderBrush="#DBEAFE" BorderThickness="1" HorizontalAlignment="Center" Margin="0,0,0,12">
+                            <Path Data="M 12,2 A 10,10 0 1 0 22,12 M 12,6 A 6,6 0 1 0 18,12 M 12,12 L 19,5"
+                                  Stroke="#3B82F6"
+                                  StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round"
+                                  Width="26" Height="26"
+                                  Stretch="Uniform"/>
+                        </Border>
+                        <TextBlock x:Name="TxtEmptyTitle"
+                                   Text="No scan run yet"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimary}"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="TxtEmptySubtitle"
+                                   Text="Enter an IP address, range (192.168.1.1-254), or CIDR block (192.168.1.0/24) above and click Start Scan."
+                                   FontSize="12.5"
+                                   Foreground="{StaticResource TextMuted}"
+                                   TextAlignment="Center"
+                                   MaxWidth="460"
+                                   TextWrapping="Wrap"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
