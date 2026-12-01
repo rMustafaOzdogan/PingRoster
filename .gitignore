@@ -1,0 +1,22 @@
+# Compiled binaries & build artifacts
+*.exe
+*.dll
+*.pdb
+*.obj
+bin/
+obj/
+dist/
+release/
+
+# Visual Studio / IDE files
+.vs/
+*.user
+*.suo
+*.sln.docstates
+.vscode/
+
+# OS / temporary files
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
